@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeXp - Mahsuldorlikni o'yinlashtiring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrix-rain"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>Life<span>Xp</span></h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-view="dashboard"><i class="fas fa-home"></i> <span>Bosh sahifa</span></a></li>
+                    <li><a href="#" class="nav-link" data-view="tasks"><i class="fas fa-tasks"></i> <span>Vazifalar</span></a></li>
+                    <li><a href="#" class="nav-link" data-view="stats"><i class="fas fa-chart-bar"></i> <span>Statistika</span></a></li>
+                    <li><a href="#" class="nav-link" data-view="achievements"><i class="fas fa-trophy"></i> <span>Yutuqlar</span></a></li>
+                    <li><a href="#" class="nav-link" data-view="profile"><i class="fas fa-user"></i> <span>Profil</span></a></li>
+                    <li><a href="#" class="nav-link" data-view="settings"><i class="fas fa-cog"></i> <span>Sozlamalar</span></a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="xp-display">
+                    <span id="total-xp">Umumiy XP: 0</span>
+                    <span id="current-level">Daraja: 1</span>
+                </div>
+                <div class="avatar-preview small">
+                    <img id="header-avatar" src="" alt="Profil rasmi" style="display: none;">
+                    <div class="avatar-placeholder" id="header-avatar-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard/Homepage View -->
+            <section id="dashboard-view" class="view active">
+                <div class="homepage-header">
+                    <h1 class="glitch-text">Life<span class="accent">Xp</span></h1>
+                    <p class="subtitle">Hayotingizni o'yinlashtirish orqali mahsuldorlikni oshiring</p>
+                </div>
+                
+                <div class="homepage-content">
+                    <div class="hero-section">
+                        <div class="hero-text">
+                            <h2>Hayotingizni keyingi bosqichga ko'taring</h2>
+                            <p>LifeXp - bu real hayotingizni o'yinlashtiradigan ilova. Vazifalarni bajarish, yutuqlarga erishish va o'z rivojlanishingizni kuzatish uchun mo'ljallangan.</p>
+                            <button id="get-started-btn" class="btn primary large">Boshlash</button>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="xp-visualization">
+                                <div class="xp-orb">
+                                    <span class="xp-value">0</span>
+                                    <span class="xp-label">XP</span>
+                                </div>
+                                <div class="level-display">
+                                    <span class="level-value">1</span>
+                                    <span class="level-label">Daraja</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-section">
+                        <h2 class="section-title">Asosiy Imkoniyatlar</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3>Vazifa Menejeri</h3>
+                                <p>Kunlik vazifalarni qo'shing, bajarilganligini belgilang va XP yig'ing</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Statistika</h3>
+                                <p>O'z faoliyatingizni kuzatib boring va rivojlanishni ko'ring</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h3>Yutuqlar Tizimi</h3>
+                                <p>Milestone'larga erishish orqali yutuqlar qo'lga kirting</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-astronaut"></i>
+                                </div>
+                                <h3>Shaxsiy Profil</h3>
+                                <p>O'z profilingizni yarating va rivojlanishingizni kuzating</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-moon"></i>
+                                </div>
+                                <h3>Mavzular</h3>
+                                <p>Qorong'i va yorqin mavzular orasida tanlov qiling</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <h3>Eslatmalar</h3>
+                                <p>Muhim vazifalar uchun eslatmalar oling</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="how-it-works">
+                        <h2 class="section-title">Qanday Ishlaydi?</h2>
+                        <div class="steps-container">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <h3>Vazifa Qo'shing</h3>
+                                <p>Vazifangizni kiriting va XP qiymatini belgilang</p>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <h3>Bajarish</h3>
+                                <p>Vazifani bajarganingizda "Bajarildi" tugmasini bosing</p>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <h3>XP Yig'ing</h3>
+                                <p>Har bir bajarilgan vazifa uchun XP yig'ing</p>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <h3>Darajangiz Oshadi</h3>
+                                <p>Yetarli XP to'plang va keyingi darajaga ko'tariling</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="motivational-section">
+                        <div class="quote-container">
+                            <blockquote id="homepage-quote">
+                                Harakat qilgan inson hech qachon yutqazmaydi.
+                            </blockquote>
+                            <cite>- Bilimli manba</cite>
+                        </div>
+                        <button id="refresh-quote" class="btn secondary">
+                            <i class="fas fa-sync-alt"></i> Yangi izoh
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section id="tasks-view" class="view">
+                <div class="tasks-header">
+                    <h2>Vazifalar</h2>
+                    <button id="open-add-task-modal" class="btn primary">
+                        <i class="fas fa-plus"></i> Yangi vazifa
+                    </button>
+                </div>
+                
+                <div class="tasks-filters">
+                    <div class="filter-group">
+                        <label for="category-filter">Toifa:</label>
+                        <select id="category-filter">
+                            <option value="all">Barchasi</option>
+                            <option value="work">Ish</option>
+                            <option value="study">O'qish</option>
+                            <option value="sport">Sport</option>
+                            <option value="personal">Shaxsiy</option>
+                            <option value="other">Boshqa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="status-filter">Holat:</label>
+                        <select id="status-filter">
+                            <option value="all">Barchasi</option>
+                            <option value="pending">Kutilmoqda</option>
+                            <option value="completed">Bajarildi</option>
+                            <option value="cancelled">Bekor qilindi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-box">
+                        <input type="text" id="task-search" placeholder="Vazifalarni qidirish...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                
+                <div class="tasks-list" id="tasks-container">
+                    <!-- Tasks will be dynamically added here -->
+                    <div class="empty-state">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Hozircha vazifalar yo'q</h3>
+                        <p>Yangi vazifa qo'shish tugmasini bosing</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics View -->
+            <section id="stats-view" class="view">
+                <h2>Statistika</h2>
+                
+                <div class="stats-overview">
+                    <div class="stat-card large">
+                        <h3>Umumiy statistika</h3>
+                        <div class="stats-details">
+                            <div class="stat-item">
+                                <span class="stat-label">Jami XP:</span>
+                                <span class="stat-value" id="total-xp-stat">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Jami vazifalar:</span>
+                                <span class="stat-value" id="total-tasks-stat">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Bajarilgan:</span>
+                                <span class="stat-value" id="completed-tasks-stat">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Muvaffaqiyat darajasi:</span>
+                                <span class="stat-value" id="success-rate-stat">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Toifalar bo'yicha vazifalar</h3>
+                        <canvas id="categories-chart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Oylik faoliyat</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements View -->
+            <section id="achievements-view" class="view">
+                <h2>Yutuqlar</h2>
+                
+                <div class="achievements-grid" id="achievements-container">
+                    <!-- Achievements will be dynamically added here -->
+                    <div class="empty-state">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Hozircha yutuqlar yo'q</h3>
+                        <p>Vazifalarni bajaring va yutuqlarga erishing</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile View -->
+            <section id="profile-view" class="view">
+                <h2>Profil</h2>
+                
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <div class="avatar-section">
+                            <div class="avatar-preview">
+                                <img id="profile-avatar" src="" alt="Profil rasmi" style="display: none;">
+                                <div class="avatar-placeholder large" id="avatar-placeholder">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                            </div>
+                            <div class="avatar-upload">
+                                <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                                <button class="btn secondary" id="upload-avatar-btn">
+                                    <i class="fas fa-upload"></i> Rasm yuklash
+                                </button>
+                                <button class="btn danger" id="remove-avatar-btn" style="display: none;">
+                                    <i class="fas fa-trash"></i> Rasmni o'chirish
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <div class="info-group">
+                                <label>Ism:</label>
+                                <input type="text" id="profile-name" placeholder="Ismingizni kiriting">
+                            </div>
+                            
+                            <div class="info-group">
+                                <label>Daraja:</label>
+                                <span id="profile-level">1</span>
+                            </div>
+                            
+                            <div class="info-group">
+                                <label>Umumiy XP:</label>
+                                <span id="profile-total-xp">0</span>
+                            </div>
+                            
+                            <button id="save-profile" class="btn primary">Saqlash</button>
+                        </div>
+                    </div>
+                    
+                    <div class="earned-achievements">
+                        <h3>Qo'lga kiritilgan yutuqlar</h3>
+                        <div class="achievements-list" id="profile-achievements">
+                            <p>Hozircha yutuqlar yo'q</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view">
+                <h2>Sozlamalar</h2>
+                
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <h3>Mavzu</h3>
+                        <div class="theme-options">
+                            <button class="theme-option" data-theme="light">
+                                <i class="fas fa-sun"></i> Yorqin
+                            </button>
+                            <button class="theme-option" data-theme="dark">
+                                <i class="fas fa-moon"></i> Qorong'i
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Urg'oq rang</h3>
+                        <div class="color-options">
+                            <button class="color-option" data-color="blue"></button>
+                            <button class="color-option" data-color="green"></button>
+                            <button class="color-option" data-color="purple"></button>
+                            <button class="color-option" data-color="orange"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Shrift o'lchami</h3>
+                        <div class="font-size-options">
+                            <button class="font-option" data-size="small">Kichik</button>
+                            <button class="font-option" data-size="medium">O'rtacha</button>
+                            <button class="font-option" data-size="large">Katta</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Ko'rinish</h3>
+                        <div class="layout-options">
+                            <button class="layout-option" data-layout="compact">Ixcham</button>
+                            <button class="layout-option" data-layout="full">To'liq</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Bildirishnomalar</h3>
+                        <div class="notification-settings">
+                            <div class="toggle-setting">
+                                <label>Vazifa eslatmalari</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="reminder-notifications">
+                                    <label for="reminder-notifications" class="switch-label"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <label>Motivatsion izohlar</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="quote-notifications" checked>
+                                    <label for="quote-notifications" class="switch-label"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <label>Animatsiyalar</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="animations" checked>
+                                    <label for="animations" class="switch-label"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <label>Ovoz effektlari</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="sound-effects" checked>
+                                    <label for="sound-effects" class="switch-label"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Qo'shimcha imkoniyatlar</h3>
+                        <div class="extra-settings">
+                            <div class="toggle-setting">
+                                <label>Avto-saqlash</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="auto-save" checked>
+                                    <label for="auto-save" class="switch-label"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <label>Kunlik statistika</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="daily-stats" checked>
+                                    <label for="daily-stats" class="switch-label"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <label>Yutuq bildirishnomalari</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="achievement-notifications" checked>
+                                    <label for="achievement-notifications" class="switch-label"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Ma'lumotlarni boshqarish</h3>
+                        <div class="data-management">
+                            <button id="export-data" class="btn secondary">
+                                <i class="fas fa-file-export"></i> Eksport
+                            </button>
+                            <button id="import-data" class="btn secondary">
+                                <i class="fas fa-file-import"></i> Import
+                            </button>
+                            <button id="reset-data" class="btn danger">
+                                <i class="fas fa-trash-alt"></i> Barchasini tozalash
+                            </button>
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="add-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yangi vazifa qo'shish</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title">Vazifa nomi</label>
+                        <input type="text" id="task-title" required placeholder="Vazifa nomini kiriting">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-category">Toifa</label>
+                        <select id="task-category" required>
+                            <option value="">Toifani tanlang</option>
+                            <option value="work">Ish</option>
+                            <option value="study">O'qish</option>
+                            <option value="sport">Sport</option>
+                            <option value="personal">Shaxsiy</option>
+                            <option value="other">Boshqa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-deadline">Muddati (ixtiyoriy)</label>
+                        <input type="date" id="task-deadline">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-xp">XP miqdori</label>
+                        <input type="number" id="task-xp" min="1" max="100" value="10">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="cancel-add-task">Bekor qilish</button>
+                        <button type="submit" class="btn primary">Vazifa qo'shish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Vazifani tahrirlash</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-task-form">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="form-group">
+                        <label for="edit-task-title">Vazifa nomi</label>
+                        <input type="text" id="edit-task-title" required placeholder="Vazifa nomini kiriting">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-task-category">Toifa</label>
+                        <select id="edit-task-category" required>
+                            <option value="work">Ish</option>
+                            <option value="study">O'qish</option>
+                            <option value="sport">Sport</option>
+                            <option value="personal">Shaxsiy</option>
+                            <option value="other">Boshqa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-task-deadline">Muddati (ixtiyoriy)</label>
+                        <input type="date" id="edit-task-deadline">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-task-xp">XP miqdori</label>
+                        <input type="number" id="edit-task-xp" min="1" max="100" value="10">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="cancel-edit-task">Bekor qilish</button>
+                        <button type="submit" class="btn primary">O'zgarishlarni saqlash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-bell"></i>
+            <span id="toast-message">Bildirishnoma xabari</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Matrix Rain Effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const matrixRain = document.getElementById('matrix-rain');
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*";
+            const fontSize = 14;
+            const columns = Math.floor(window.innerWidth / fontSize);
+            
+            // Create raindrops
+            for (let i = 0; i < columns; i++) {
+                const drop = document.createElement('div');
+                drop.style.position = 'absolute';
+                drop.style.top = '-20px';
+                drop.style.left = (i * fontSize) + 'px';
+                drop.style.fontSize = fontSize + 'px';
+                drop.style.color = '#00f0ff';
+                drop.style.textShadow = '0 0 5px #00f0ff, 0 0 10px #00f0ff';
+                drop.style.opacity = Math.random() * 0.5 + 0.5;
+                drop.style.writingMode = 'vertical-rl';
+                drop.style.textOrientation = 'upright';
+                
+                // Random characters for the drop
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                drop.textContent = text;
+                
+                matrixRain.appendChild(drop);
+                
+                // Animate the drop
+                animateDrop(drop);
+            }
+            
+            function animateDrop(drop) {
+                let posY = -20;
+                const speed = Math.random() * 3 + 2;
+                const opacityChange = Math.random() * 0.01;
+                
+                function fall() {
+                    posY += speed;
+                    drop.style.top = posY + 'px';
+                    drop.style.opacity = parseFloat(drop.style.opacity) - opacityChange;
+                    
+                    if (posY > window.innerHeight || parseFloat(drop.style.opacity) <= 0) {
+                        posY = -20;
+                        drop.style.top = posY + 'px';
+                        drop.style.opacity = Math.random() * 0.5 + 0.5;
+                        
+                        // Change characters
+                        let text = '';
+                        for (let j = 0; j < 20; j++) {
+                            text += chars.charAt(Math.floor(Math.random() * chars.length));
+                        }
+                        drop.textContent = text;
+                    }
+                    
+                    requestAnimationFrame(fall);
+                }
+                
+                fall();
+            }
+        });
+        
+        // Add click sounds
+        document.addEventListener('click', function(e) {
+            // Only play sound for buttons and interactive elements
+            if (e.target.classList.contains('btn') || 
+                e.target.classList.contains('nav-link') || 
+                e.target.classList.contains('task-card') ||
+                e.target.closest('.btn') || 
+                e.target.closest('.nav-link')) {
+                
+                // Create audio context
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.type = 'square';
+                    oscillator.frequency.value = 200 + Math.random() * 400;
+                    gainNode.gain.value = 0.1;
+                    
+                    oscillator.start();
+                    
+                    // Fade out quickly
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+                    
+                    // Stop after short time
+                    setTimeout(() => {
+                        oscillator.stop();
+                    }, 100);
+                } catch (e) {
+                    // Audio context not supported or user interaction required
+                }
+            }
+        });
+    </script>
+</body>
+</html>
